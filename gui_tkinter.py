@@ -14,7 +14,7 @@ OPS = {
     "+": add,
     "-": sub,
     "*": mult,
-    "/": div,
+    "/": div,   
     "%": mod,
     "**": pow,
     "%of": percent_of,
