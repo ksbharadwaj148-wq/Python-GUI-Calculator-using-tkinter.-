@@ -1,17 +1,21 @@
+
+
 # Python GUI Calculator
 
-A Python-based calculator application that supports basic and advanced arithmetic operations through both a Command-Line Interface (CLI) and a Graphical User Interface (GUI) built using Tkinter.
+A Python-based calculator application that supports basic and advanced mathematical operations through both a Command-Line Interface (CLI) and a Graphical User Interface (GUI) built using Tkinter.
 
-The project also includes calculation history management using JSON file storage and unit testing for core mathematical operations.
+The project also includes calculation history management using JSON file storage, error handling, and unit testing for core mathematical operations.
 
 ## Features
 
 - **Basic Arithmetic Operations:** Addition, subtraction, multiplication and division.
-- **Advanced Operations:** Exponentiation, modulo and square root.
+- **Advanced Mathematical Operations:** Exponentiation, modulo, square root, factorial, logarithms and percentage calculations.
+- **Percentage Calculations:** Supports percentage and percentage change operations.
+- **Logarithmic Operations:** Calculates base-10 logarithm (`log10`) and natural logarithm (`ln`).
 - **Command-Line Interface:** Perform calculations through an interactive terminal.
 - **Graphical User Interface:** User-friendly calculator window developed using Tkinter.
 - **Calculation History:** Store, view and clear previous calculations.
-- **Error Handling:** Handles division by zero, invalid inputs and negative square root values.
+- **Error Handling:** Handles division by zero, invalid inputs, negative square root values and invalid mathematical operations.
 - **Unit Testing:** Tests mathematical functions using Python's built-in `unittest` framework.
 
 ## Project Structure
@@ -49,13 +53,13 @@ No external Python packages are required for the core calculator functionality.
 **1. Clone the repository**
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/ksbharadwaj148-wq/Python-GUI-Calculator-using-tkinter.-.git
 ```
 
 **2. Navigate to the project directory**
 
 ```bash
-cd Calculator
+cd Python-GUI-Calculator-using-tkinter.-
 ```
 
 **3. Run the Command-Line Interface**
@@ -72,7 +76,7 @@ python gui_tkinter.py
 
 ## Supported Operations
 
-| Operation | Symbol / Command |
+| Operation | Symbol / Function |
 |---|---|
 | Addition | `+` |
 | Subtraction | `-` |
@@ -81,8 +85,13 @@ python gui_tkinter.py
 | Exponentiation | `**` |
 | Modulo | `%` |
 | Square Root | `sqrt` |
+| Percentage | Percentage calculation |
+| Percentage Change | Percentage change calculation |
+| Factorial | `factorial` |
+| Base-10 Logarithm | `log10` |
+| Natural Logarithm | `ln` |
 
-### CLI Commands
+## CLI Commands
 
 | Command | Description |
 |---|---|
@@ -92,7 +101,7 @@ python gui_tkinter.py
 
 ## Running Tests
 
-The project uses Python's built-in unittest framework.
+The project uses Python's built-in `unittest` framework.
 
 Run the test file using:
 
@@ -100,7 +109,7 @@ Run the test file using:
 python -m unittest test_cal.py
 ```
 
-The tests cover addition, subtraction, multiplication, division, exponentiation, modulo and square root operations, including relevant error conditions.
+The tests cover basic arithmetic, exponentiation, modulo, square root, percentage calculations, percentage change, factorial and logarithmic operations, including relevant error conditions.
 
 ## Calculation History
 
@@ -123,6 +132,8 @@ The calculator includes validation for:
 - Modulo by zero.
 - Square root of negative numbers.
 - Invalid numerical inputs.
+- Factorial of invalid inputs.
+- Logarithm of zero or negative numbers.
 
 ## Author
 
