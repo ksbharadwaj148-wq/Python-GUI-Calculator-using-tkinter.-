@@ -5,7 +5,9 @@ from __future__ import annotations
 import tkinter as tk
 from tkinter import messagebox
 
-from cal import add, div, mod, mult, pow, sqroot, sub
+from cal import ( 
+    add, div, factorial, ln_val, log10_val, mod, mult, percent_change, percent_of, pow, sqroot, sub,
+)
 from history import append_entry, clear_history, load_history
 
 OPS = {
@@ -15,6 +17,15 @@ OPS = {
     "/": div,
     "%": mod,
     "**": pow,
+    "%of": percent_of,
+    "%chg": percent_change,
+}
+
+UNARY_GUI_OPS = {
+    "sqrt": (sqroot, lambda v: f"sqrt({v})"),
+    "n!": (factorial, lambda v: f"fact({v})"),
+    "log10": (log10_val, lambda v: f"log10({v})"),
+    "ln": (ln_val, lambda v: f"ln({v})"),
 }
 
 
@@ -34,7 +45,7 @@ class CalculatorGUI:
         )
 
         self.display_var = tk.StringVar(value="0")
-        entry = tk.Entry(root, textvariable=self.display_var, font=("Arial", 20), justify="right", width=18)
+        entry = tk.Entry(root, textvariable=self.display_var, font=("Arial", 20), justify="right", width=22)
         entry.pack(fill="x", padx=12, pady=(2, 10))
         entry.bind("<Return>", lambda _e: self.calculate())
 
@@ -43,8 +54,12 @@ class CalculatorGUI:
 
         buttons = [
             ("C", self.clear_display),
-            ("sqrt", self.run_sqrt),
-            ("%", lambda: self.set_op("%")),
+            ("n!", lambda: self.run_unary("n!")),
+            ("log10", lambda: self.run_unary("log10")),
+            ("ln", lambda: self.run_unary("ln")),
+            ("sqrt", lambda: self.run_unary("sqrt")),
+            ("%of", lambda: self.set_op("%of")),
+            ("%chg", lambda: self.set_op("%chg")),
             ("**", lambda: self.set_op("**")),
             ("7", lambda: self.append_digit("7")),
             ("8", lambda: self.append_digit("8")),
@@ -66,7 +81,7 @@ class CalculatorGUI:
 
         for idx, (label, cmd) in enumerate(buttons):
             r, c = divmod(idx, 4)
-            tk.Button(grid, text=label, width=6, height=2, command=cmd).grid(row=r, column=c, padx=3, pady=3)
+            tk.Button(grid, text=label, width=7, height=2, command=cmd).grid(row=r, column=c, padx=3, pady=3)
 
         hist_bar = tk.Frame(root)
         hist_bar.pack(fill="x", padx=12, pady=(0, 12))
@@ -76,11 +91,11 @@ class CalculatorGUI:
     def append_digit(self, ch: str) -> None:
         current = self.display_var.get()
         if self.reset_next or current == "0":
-            current = "" if ch == "." else ""
+            current = ""
             self.reset_next = False
         if ch == "." and "." in current:
             return
-        self.display_var.set((current or "0") + ch if ch == "." and not current else current + ch)
+        self.display_var.set("0." if ch == "." and not current else current + ch)
 
     def clear_display(self) -> None:
         self.first_num = None
@@ -102,15 +117,16 @@ class CalculatorGUI:
         self.reset_next = True
         self.expr_var.set(f"{self.first_num} {op}")
 
-    def run_sqrt(self) -> None:
+    def run_unary(self, label: str) -> None:
+        fn, fmt = UNARY_GUI_OPS[label]
         try:
             val = self._read_value()
-            result = sqroot(val)
+            result = fn(val)
         except ValueError as exc:
             messagebox.showerror("Math Error", str(exc))
             return
 
-        expr = f"sqrt({val})"
+        expr = fmt(val)
         append_entry(expr, result)
         self.expr_var.set(f"{expr} =")
         self.display_var.set(str(result))
@@ -129,7 +145,13 @@ class CalculatorGUI:
             self.clear_display()
             return
 
-        expr = f"{self.first_num} {self.pending_op} {second}"
+        if self.pending_op == "%of":
+            expr = f"{self.first_num}% of {second}"
+        elif self.pending_op == "%chg":
+            expr = f"pct_chg({self.first_num} -> {second})"
+        else:
+            expr = f"{self.first_num} {self.pending_op} {second}"
+
         append_entry(expr, result)
         self.expr_var.set(f"{expr} =")
         self.display_var.set(str(result))

@@ -5,7 +5,7 @@
 import unittest
 import math
 
-from cal import add, div, mod, mult, pow, sqroot, sub
+from cal import add, div, ln_val, mod, mult, percent_change, percent_of, pow, sqroot, sub, factorial, log10_val
 
 
 class TestCal(unittest.TestCase):
@@ -42,6 +42,24 @@ class TestCal(unittest.TestCase):
         self.assertEqual(sqroot(0),0.0)
         with self.assertRaises(ValueError):
             sqroot(-10)
+
+    def test_factorial_and_logs(self) -> None:
+        self.assertEqual(math.factorial(0), 1)
+        self.assertEqual(factorial(5), 120)
+        self.assertAlmostEqual(log10_val(1000), 3.0)
+        self.assertAlmostEqual(ln_val(1), 0.0)
+        with self.assertRaises(ValueError):
+            factorial(-1)
+        with self.assertRaises(ValueError):
+            log10_val(0)
+        with self.assertRaises(ValueError):
+            ln_val(-2)
+
+    def test_percentages(self) -> None:
+        self.assertAlmostEqual(percent_of(20, 150), 30.0)
+        self.assertAlmostEqual(percent_change(100, 125), 25.0)
+        with self.assertRaises(ZeroDivisionError):
+            percent_change(0, 50)
 
 
 if __name__ == "__main__":
